@@ -1,0 +1,21 @@
+name = "borderbrief-news"
+main = "worker/index.ts"
+compatibility_date = "2026-12-11"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "immigration-news-db"
+database_id = "4c0b85ef-d8d2-425d-bc51-f527099e793b"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 */3 * * *"]
+
+[vars]
+SITE_NAME = "BorderBrief"

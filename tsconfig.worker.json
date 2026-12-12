@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "composite": true, "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worker.tsbuildinfo", "target": "ES2022", "lib": ["ES2022"], "module": "ESNext", "skipLibCheck": true, "moduleResolution": "bundler", "allowImportingTsExtensions": true, "strict": true, "noEmit": true, "types": ["@cloudflare/workers-types"], "noUnusedLocals": true, "noUnusedParameters": true },
+  "include": ["worker/**/*.ts", "tests/**/*.ts"]
+}

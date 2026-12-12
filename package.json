@@ -1,0 +1,32 @@
+{
+  "name": "immigration-news-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cf:dev": "wrangler dev --local",
+    "cf:deploy": "npm run build && wrangler deploy",
+    "db:local": "wrangler d1 migrations apply immigration-news-db --local",
+    "db:remote": "wrangler d1 migrations apply immigration-news-db --remote"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8",
+    "wrangler": "^4.173.1"
+  }
+}
