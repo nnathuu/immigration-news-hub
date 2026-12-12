@@ -247,6 +247,9 @@ function parseSkillSelectRounds(
     )
   ];
 
+  // Chỉ giữ các đợt mời từ đầu năm 2026 trở đi để loại bỏ dữ liệu cũ (2023–2025)
+  const minTimestamp = Date.parse('2026-01-01T00:00:00Z');
+
   const items: {
     title: string;
     url: string;
@@ -258,14 +261,14 @@ function parseSkillSelectRounds(
 
   for (let i = 0; i < matches.length; i++) {
     const match = matches[i];
-
     const roundDate = match[1];
+    const parsedDate = new Date(`${roundDate} 00:00:00 UTC`);
 
-    const parsedDate = new Date(
-      `${roundDate} 00:00:00 UTC`
-    );
+    const timestamp = parsedDate.getTime();
+    if (Number.isNaN(timestamp)) continue;
 
-    if (Number.isNaN(parsedDate.getTime())) continue;
+    // Bỏ qua các đợt mời cũ trước mốc thời gian chọn lọc
+    if (timestamp < minTimestamp) continue;
 
     const dateKey = parsedDate.toISOString().slice(0, 10);
 
@@ -273,7 +276,6 @@ function parseSkillSelectRounds(
     seenDates.add(dateKey);
 
     const start = match.index ?? 0;
-
     const nextStart = matches[i + 1]?.index
       ?? Math.min(plain.length, start + 3000);
 
@@ -289,10 +291,16 @@ function parseSkillSelectRounds(
         `Official SkillSelect invitation round. ` +
         `Round date: ${roundDate}. ` +
         excerpt.slice(0, 900),
-      // Không giả định ngày tổ chức round là ngày đăng bài.
-      publishedAt: null
+      publishedAt: parsedDate.toISOString()
     });
   }
+
+  // Sắp xếp bài mới nhất lên đầu
+  items.sort((a, b) => {
+    const tA = a.publishedAt ? Date.parse(a.publishedAt) : 0;
+    const tB = b.publishedAt ? Date.parse(b.publishedAt) : 0;
+    return tB - tA;
+  });
 
   return items;
 }

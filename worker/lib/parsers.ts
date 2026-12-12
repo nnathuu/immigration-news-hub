@@ -75,6 +75,12 @@ export function extractArticleText(html: string, sourceId: string): string {
 
 export function classifyArticle(title: string, summary: string, sourceId: string): { category: string; legalStatus: string } {
   const text = `${title} ${summary}`.toLowerCase();
+  if (sourceId.startsWith('skillselect-')) {
+    return {
+      category: 'Policy',
+      legalStatus: 'Official program information — not legislation'
+    };
+  }
   if (sourceId.includes('gazette-p1')) return { category: 'Legislation', legalStatus: 'Proposed / Notice' };
   if (sourceId.includes('gazette-p2')) return { category: 'Legislation', legalStatus: 'Enacted / Regulation' };
   if (sourceId.includes('legislation-au')) {
